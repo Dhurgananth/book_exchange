@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block title %}Browse Books{% endblock %}
+{% block content %}
+<div class="section-heading"><h1>Book catalog</h1>{% if user.is_authenticated %}<a class="button" href="{% url 'book_create' %}">+ List a book</a>{% endif %}</div>
+<form method="get" class="search-form"><input type="search" name="q" value="{{ query }}" placeholder="Search by title or author"><button class="button" type="submit">Search</button></form>
+<div class="grid">
+{% for book in page_obj %}<article class="card"><span class="status {{ book.availability }}">{{ book.get_availability_display }}</span><h2><a href="{% url 'book_detail' book.pk %}">{{ book.title }}</a></h2><p>Author: {{ book.author }}</p><p>ISBN: {{ book.isbn }}</p><p>Edition: {{ book.edition }} · Copies: {{ book.copy_count }}</p><p class="muted">Listed by {{ book.owner.username }}</p><a href="{% url 'book_detail' book.pk %}">View details →</a></article>
+{% empty %}<p>No matching books found.</p>{% endfor %}
+</div>
+{% if page_obj.paginator.num_pages > 1 %}<nav class="pagination">
+{% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&page=1">First</a><a href="?q={{ query|urlencode }}&page={{ page_obj.previous_page_number }}">Previous</a>{% endif %}
+<span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+{% for number in page_obj.paginator.page_range %}{% if page_obj.number == number %}<strong>{{ number }}</strong>{% else %}<a href="?q={{ query|urlencode }}&page={{ number }}">{{ number }}</a>{% endif %}{% endfor %}
+{% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&page={{ page_obj.next_page_number }}">Next</a><a href="?q={{ query|urlencode }}&page={{ page_obj.paginator.num_pages }}">Last</a>{% endif %}
+</nav>{% endif %}
+{% endblock %}

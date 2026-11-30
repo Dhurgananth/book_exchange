@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Delete listing{% endblock %}
+{% block content %}<section class="form-card"><h1>Delete book listing?</h1><p>Are you sure you want to delete <b>{{ book.title }}</b>?</p><form method="post">{% csrf_token %}<button class="button danger" type="submit">Confirm delete</button> <a href="{% url 'book_detail' book.pk %}">Cancel</a></form></section>{% endblock %}

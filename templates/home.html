@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block title %}Home | Book Exchange Hub{% endblock %}
+{% block content %}
+<section class="hero"><h1>Share knowledge. Exchange books.</h1><p>Find textbooks, reference manuals and exam guides shared by your community.</p><a class="button" href="{% url 'book_list' %}">Explore books</a></section>
+<div class="section-heading"><h2>Recently listed books</h2><a href="{% url 'book_list' %}">View all</a></div>
+<div class="grid">
+{% for book in latest_books %}<article class="card"><span class="status {{ book.availability }}">{{ book.get_availability_display }}</span><h3>{{ book.title }}</h3><p>By {{ book.author }}</p><p>Edition: {{ book.edition }} · Copies: {{ book.copy_count }}</p><a href="{% url 'book_detail' book.pk %}">View details →</a></article>
+{% empty %}<p>No books listed yet. Sign in to add the first book.</p>{% endfor %}
+</div>
+{% endblock %}

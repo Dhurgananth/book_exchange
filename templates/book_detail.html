@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }}{% endblock %}
+{% block content %}
+<article class="detail-card"><span class="status {{ book.availability }}">{{ book.get_availability_display }}</span><h1>{{ book.title }}</h1><p><b>Author:</b> {{ book.author }}</p><p><b>ISBN:</b> {{ book.isbn }}</p><p><b>Edition:</b> {{ book.edition }}</p><p><b>Copies:</b> {{ book.copy_count }}</p><p><b>Listed by:</b> {{ book.owner.username }}</p><p>{{ book.description|linebreaks }}</p>
+{% if user.is_authenticated %}{% if user == book.owner %}<a class="button" href="{% url 'book_update' book.pk %}">Edit listing</a> <a class="button danger" href="{% url 'book_delete' book.pk %}">Delete listing</a>{% else %}<a class="button" href="{% url 'request_book' book.pk %}">Borrow / Swap / Inquire</a>{% endif %}{% else %}<p><a href="{% url 'login' %}">Log in</a> to contact the owner.</p>{% endif %}</article>
+{% endblock %}

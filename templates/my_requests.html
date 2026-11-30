@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Book requests{% endblock %}
+{% block content %}<h1>Requests for my listings</h1><div class="grid">{% for item in requests %}<article class="card"><h3>{{ item.book.title }}</h3><p>From: {{ item.requester.username }}</p><p>Type: {{ item.get_request_type_display }}</p><p>{{ item.message }}</p><p class="muted">{{ item.created_at }}</p></article>{% empty %}<p>You have not received any requests yet.</p>{% endfor %}</div>{% endblock %}

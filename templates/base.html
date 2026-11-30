@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Book Exchange Hub{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="navbar">
+  <a class="brand" href="{% url 'home' %}">Book Exchange Hub</a>
+  <nav>
+    <a href="{% url 'home' %}">Home</a>
+    <a href="{% url 'book_list' %}">Browse Books</a>
+    {% if user.is_authenticated %}
+      <a href="{% url 'book_create' %}">List a Book</a>
+      <a href="{% url 'my_requests' %}">Requests</a>
+      <a href="{% url 'profile' %}">Profile</a>
+      <form class="inline-form" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-button" type="submit">Logout</button></form>
+    {% else %}
+      <a href="{% url 'login' %}">Login</a>
+      <a href="{% url 'signup' %}">Sign up</a>
+    {% endif %}
+  </nav>
+</header>
+{% if messages %}<section class="messages">{% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}</section>{% endif %}
+<main class="container">{% block content %}{% endblock %}</main>
+<footer><p>Academic Book &amp; Study Resource Exchange Hub</p></footer>
+</body>
+</html>
