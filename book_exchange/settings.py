@@ -20,6 +20,10 @@ INSTALLED_APPS = [
     'books.apps.BooksConfig',
 ]
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://book-exchange-kk29.onrender.com",
+]
+
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',
